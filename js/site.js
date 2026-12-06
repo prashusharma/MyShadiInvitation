@@ -86,7 +86,7 @@ var CONFIG = {
       layers: [["L00", .7852, .0007, .2148, .1354, "fade sway-tr"], ["L01", 0, 0, .2065, .1321, "fade sway-tl"],
         ["L02", .263, .0171, .2296, .0237, "fade"], ["L03", .5009, .0178, .238, .023, "fade"], ["L04", .562, .3504, .1167, .0118, "fade"], ["L05", .3204, .3504, .1167, .0118, "fade"],
         ["L06", 0, .7278, .6481, .2722, "rise"], ["L07", .7296, .4372, .2704, .3708, "right sway-right"], ["L08", 0, .4333, .2741, .3695, "left sway-left"],
-        ["L09", .787, .9139, .213, .0861, "rise sway-bottom"], ["L10", .6306, .6936, .3333, .2959, "right float sync"], ["L11", .7815, .7416, .1204, .0901, "right float sync"],
+        ["L09", .787, .9139, .213, .0861, "rise sway-bottom"], ["L10.png", .6306, .6936, .3333, .2959, "right venue-float"], ["L11", .7815, .7416, .1204, .0901, "right venue-float venue-qr"],
         ["L12", .6324, .9224, .1556, .0776, "rise sway-bottom"], ["L13", .7019, .9283, .1593, .0717, "rise sway-bottom"]],
       hot: [{ x: .26, y: .65, w: .50, h: .04, href: C.venue.maps, label: "Directions to " + C.venue.name },
         { x: .64, y: .7, w: .32, h: .28, href: C.venue.maps, label: "Directions to the venue", tag: "Tap for directions", tx: .797, ty: .85 }],
@@ -96,7 +96,7 @@ var CONFIG = {
     3: {
       label: "Come join us in celebrating #Prashu_Ki_Sadi. Haldi Hues. Tuesday, 19 January 2027 at noon. Followed by lunch.",
       layers: [["L00", 0, .8692, 1, .1308, "rise"], ["L01", .3787, .716, .1991, .2419, "rise float"],
-        ["L02", 0, 0, .5556, .0828, "drop twinkle"], ["L03", .4194, 0, .5806, .0828, "drop twinkle alt"], ["L04", .4417, .6187, .1102, .0723, "zoom glow"]],
+        ["L02", 0, 0, .5556, .0828, "drop twinkle"], ["L03", .4194, 0, .5806, .0828, "drop twinkle alt"], ["L04.png", .4417, .6187, .1102, .0723, "zoom glow"]],
       bar: { bg: "#fbf4e6", ink: "#b05f26", items: [["cal", "haldi"]] }
     },
     4: {
@@ -126,7 +126,7 @@ var CONFIG = {
   };
 
   var ritualArtwork = {
-    "sangeet": 5, "tilak": "39%", "haldi": 3, "dwar-puja": 4, "phere": "53%", "vidai": "66%"
+    "sangeet": 5, "tilak": "39%", "haldi": 3, "dwar-puja": 4, "phere": "52.5%", "vidai": "65.3%"
   };
   var ritualPages = C.events.map(function (e) { return ritualArtwork[e.id]; });
   var bookPages = [1, 2].concat(ritualPages, [8]);
@@ -136,8 +136,9 @@ var CONFIG = {
     var date = fmt(at(event, "12:00"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var label = event.name + ", " + date + " at " + clock(event.start) + " IST";
     var time = event.id === "tilak" ? '<span class="tilak-time">At ' + clock(event.start) + "</span>" : "";
+    var mandap = event.id === "phere" ? '<img class="phere-mandap" src="img/p7_L07.webp" alt="" loading="lazy">' : "";
     return '<section class="ritual-card" aria-label="' + esc(label) + '">' +
-      '<div class="ritual-art" aria-hidden="true" style="--ritual-position:' + page + '">' + time + '</div></section>' +
+      '<div class="ritual-art" aria-hidden="true" style="--ritual-position:' + page + '">' + time + mandap + '</div></section>' +
       (preview ? "" : '<div class="bar"><button type="button" class="chip js-cal" data-ev="' + event.id + '">' + icon("cal") + esc(event.name) + "</button></div>");
   }
 
@@ -146,12 +147,12 @@ var CONFIG = {
     var h = '<section class="card' + (preview ? ' in"' : '" id="' + (p.id || "page" + n) + '"') + ' data-page="' + n + '" role="img" aria-label="' + esc(p.label) + '">' +
       '<img class="bg" src="img/p' + n + '.webp" alt="" ' + (n > 1 ? 'loading="lazy"' : "") + ' width="1080" height="1521">';
     p.layers.forEach(function (L, i) {
-      var cls = L[5] || "", src = "img/p" + n + "_" + L[0] + ".webp";
+      var cls = L[5] || "", src = "img/p" + n + "_" + L[0] + (L[0].indexOf(".") === -1 ? ".webp" : "");
+      var delayIndex = L[0] === "L11" && n === 2 ? i - 1 : i;
       var style = "left:" + (L[1] * 100) + "%;top:" + (L[2] * 100) + "%;width:" + (L[3] * 100) + "%;height:" + (L[4] * 100) + "%;" +
-        "transition-delay:" + (0.08 * (i % 7)).toFixed(2) + "s;";
+        "transition-delay:" + (0.08 * (delayIndex % 7)).toFixed(2) + "s;";
       if (cls.indexOf("sheen") > -1) style += "--m:url(" + new URL(src, location.href).href + ");";
-      h += '<div class="ly ' + cls + '" style="' + style + '"><img src="' + src + '" alt="" ' + (n > 1 ? 'loading="lazy"' : "") +
-        (cls.indexOf("sync") > -1 ? ' style="animation-delay:0s"' : "") + "></div>";
+      h += '<div class="ly ' + cls + '" style="' + style + '"><img src="' + src + '" alt="" ' + (n > 1 ? 'loading="lazy"' : "") + "></div>";
     });
     if (p.neon) h += '<img class="neon" src="img/p5_neon.webp" alt="" loading="lazy">';
     (p.sparks || []).forEach(function (s, i) {
