@@ -4,7 +4,6 @@
    ========================================================================== */
 var CONFIG = {
   couple: "Prashu & Priya",
-  hashtag: "#Prashu_Ki_Sadi",
   /* the countdown runs to this moment (Indian time) */
   countdownLabel: "until Mangal Phere, Tuesday 19 January 2027 at 11:00 PM IST",
   celebrationDates: "18–20 January 2027",
@@ -27,7 +26,7 @@ var CONFIG = {
   music: "music/shadi_music.mp3",
 
   events: [
-    { id: "sangeet", name: "The Sangeet Affair", date: "2027-01-18", start: "18:30", note: "Followed by dinner" },
+    { id: "sangeet", name: "Mehendi & Sangeet", date: "2027-01-18", start: "18:30", note: "Followed by dinner" },
     { id: "tilak", name: "Shubh Tilak", date: "2027-01-19", start: "10:30" },
     { id: "haldi", name: "Haldi Hues", date: "2027-01-19", start: "12:00", note: "Followed by lunch" },
     { id: "dwar-puja", name: "Dwar Puja", date: "2027-01-19", start: "18:30" },
@@ -69,7 +68,7 @@ var CONFIG = {
   /* ---------------- card pages: layers [name, left, top, width, height, entrance + motion classes] ---------------- */
   var P = {
     1: {
-      label: "॥ श्री गणेशाय नमः ॥ Prashu & Priya. #Prashu_Ki_Sadi. The couple arrives under royal umbrellas.",
+      label: "॥ श्री गणेशाय नमः ॥ Prashu & Priya. The couple arrives under royal umbrellas.",
       layers: [["L00", .5917, .5444, .262, .4333, "right bob"], ["L01", .3694, .6877, .25, .3057, "rise float"],
         ["L02", .0361, .3156, .0463, .1933, "drop sway-top"], ["L03", .9157, .3156, .0463, .1933, "drop sway-top"],
         ["L04", 0, .6483, .0954, .144, "fade sway-top slow"], ["L05", .9009, .6561, .0991, .1433, "fade sway-top slow"],
@@ -90,11 +89,10 @@ var CONFIG = {
         ["L12", .6324, .9224, .1556, .0776, "rise sway-bottom"], ["L13", .7019, .9283, .1593, .0717, "rise sway-bottom"]],
       hot: [{ x: .26, y: .65, w: .50, h: .04, href: C.venue.maps, label: "Directions to " + C.venue.name },
         { x: .64, y: .7, w: .32, h: .28, href: C.venue.maps, label: "Directions to the venue", tag: "Tap for directions", tx: .797, ty: .85 }],
-      scratch: true,
-      bar: { bg: "#fbf5ea", ink: "#8b292f", items: [["dir"], ["cal", "phere", "Save the date"], ["show"]] }
+      bar: { bg: "#fbf5ea", ink: "#8b292f", items: [["dir"], ["cal", "phere", "Save the date"]] }
     },
     3: {
-      label: "Come join us in celebrating #Prashu_Ki_Sadi. Haldi Hues. Tuesday, 19 January 2027 at noon. Followed by lunch.",
+      label: "Come join us in celebrating Haldi Hues. Tuesday, 19 January 2027 at noon. Followed by lunch.",
       layers: [["L00", 0, .8692, 1, .1308, "rise"], ["L01", .3787, .716, .1991, .2419, "rise float"],
         ["L02", 0, 0, .5556, .0828, "drop twinkle"], ["L03", .4194, 0, .5806, .0828, "drop twinkle alt"], ["L04.png", .4417, .6187, .1102, .0723, "zoom glow"]],
       bar: { bg: "#fbf4e6", ink: "#b05f26", items: [["cal", "haldi"]] }
@@ -107,15 +105,15 @@ var CONFIG = {
     },
     5: {
       id: "events",
-      label: "#Prashu_Ki_Sadi. The Sangeet Affair. Monday, 18 January 2027 at 6:30 PM. Followed by dinner.",
+      label: "Prashu & Priya. Mehendi & Sangeet. Monday, 18 January 2027 at 6:30 PM. Followed by dinner.",
       layers: [["L00", .3009, .5108, .4741, .4793, "rise float"]],
       neon: true,
       sparks: [[.08, .22], [.18, .1], [.31, .17], [.47, .08], [.62, .15], [.79, .1], [.9, .24], [.12, .62], [.22, .7], [.86, .63], [.78, .72], [.05, .8], [.94, .82], [.4, .58], [.62, .6]],
-      bar: { bg: "#0d0907", ink: "#e2c48a", items: [["cal", "sangeet"]] }
+      bar: { bg: "#3c4a3a", ink: "#ecdcae", items: [["cal", "sangeet"]] }
     },
     8: {
       id: "contact",
-      label: "Be our guest. We are excited to have you! #Prashu_Ki_Sadi. From " + C.contacts[0].name + ", " + C.contacts[0].phone + ". " + C.home.address + ".",
+      label: "Be our guest. We are excited to have you! From " + C.contacts[0].name + ", " + C.contacts[0].phone + ". " + C.home.address + ".",
       layers: [["L00", 0, .6844, .9954, .3156, "rise"], ["L01", .7889, .6384, .1778, .1269, "zoom glow"],
         ["L02", .0056, 0, .1509, .2216, "drop sway-top"], ["L03", .8491, 0, .1509, .2216, "drop sway-top"],
         ["L04", .0574, 0, .4398, .1183, "drop sway-tl"], ["L05", .4593, 0, .4407, .1183, "drop sway-tr"]],
@@ -202,8 +200,8 @@ var CONFIG = {
   function scheduleSec() {
     var days = {};
     C.events.forEach(function (e) { (days[e.date] = days[e.date] || []).push(e); });
-    return '<section class="sec" id="schedule"><p class="kicker">' + esc(C.hashtag) + '</p><h2 class="title">The celebrations</h2>' +
-      '<div class="orn"><i></i><b></b><i></i></div><p class="lead">Every function at a glance. Tap the calendar to add one to your phone.</p>' +
+    return '<section class="sec" id="schedule"><p class="kicker">' + esc(C.celebrationDates) + '</p><h2 class="title">The celebrations</h2>' +
+      '<div class="orn"><i></i><b></b><i></i></div><p class="lead">Every function at a glance.</p>' +
       Object.keys(days).map(function (d) {
         var first = at(days[d][0], "12:00");
         return '<div class="day"><h3>' + fmt(first, { weekday: "long" }) + "<span>" + fmt(first, { day: "numeric", month: "long" }) + "</span></h3>" +
@@ -233,7 +231,7 @@ var CONFIG = {
       '<p class="home">' + esc(C.home.address) + '</p><div class="btns"><a class="btn ghost" href="' + esc(C.home.maps) + '" target="_blank" rel="noopener">' + icon("home") + "Directions to the Sharma residence</a></div></section>";
   }
   function footer() {
-    return '<footer class="foot"><p class="names">Prashu<span>&amp;</span>Priya</p><p class="tag">' + esc(C.hashtag) + "</p>" +
+    return '<footer class="foot"><p class="names">Prashu<span>&amp;</span>Priya</p><p class="tag">' + esc(C.celebrationDates) + "</p>" +
       '<div class="btns"><button type="button" class="btn js-share">' + icon("share") + 'Share invitation</button><button type="button" class="btn js-book">' + icon("book") + "View the e-card</button></div>" +
       "<small>" + esc(C.celebrationDates) + " · Sasaram</small></footer>";
   }
@@ -388,17 +386,17 @@ var CONFIG = {
   /* ---------------- calendar ---------------- */
   var where = C.venue.name + ", " + C.venue.address;
   function gcal(e) {
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.name + " · " + C.couple + " " + C.hashtag) +
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.name + " · " + C.couple) +
       "&dates=" + calendarDates(e).join("/") + "&location=" + encodeURIComponent(where) +
       "&details=" + encodeURIComponent((e.note ? e.note + "\n" : "") + location.href.split("?")[0]);
   }
   function ics(list) {
-    var o = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Prashu Ki Sadi//EN"];
+    var o = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Prashu and Priya Wedding//EN"];
     list.forEach(function (e) {
       var dates = calendarDates(e), type = e.start ? ":" : ";VALUE=DATE:";
       o.push("BEGIN:VEVENT", "UID:" + e.id + "-prashu-priya-2027@invite", "DTSTAMP:" + stamp(new Date()), "DTSTART" + type + dates[0], "DTEND" + type + dates[1],
         "SUMMARY:" + (e.name + " · " + C.couple).replace(/([,;])/g, "\\$1"), "LOCATION:" + where.replace(/([,;])/g, "\\$1"),
-        "DESCRIPTION:" + (e.note || C.hashtag).replace(/([,;])/g, "\\$1"));
+        "DESCRIPTION:" + (e.note || C.couple + " wedding").replace(/([,;])/g, "\\$1"));
       if (e.start) o.push("BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:" + e.name, "END:VALARM");
       o.push("END:VEVENT");
     });
@@ -422,7 +420,7 @@ var CONFIG = {
             $(".js-ics", s).addEventListener("click", function () { download(e.id + ".ics", ics([e])); closeSheet(); });
           });
       }
-      if (ev.target.closest(".js-all")) download("prashu-ki-sadi.ics", ics(C.events));
+      if (ev.target.closest(".js-all")) download("prashu-priya-wedding.ics", ics(C.events));
     });
   }
 
@@ -530,7 +528,7 @@ var CONFIG = {
   function misc() {
     $$('.js-share, a[href="#share"]').forEach(function (b) { b.addEventListener("click", function (ev) {
       ev.preventDefault();
-      var url = location.href.split("?")[0], text = "You are invited to the wedding of Prashu & Priya · " + C.celebrationDates + " · " + C.hashtag;
+      var url = location.href.split("?")[0], text = "You are invited to the wedding of Prashu & Priya · " + C.celebrationDates;
       if (navigator.share) navigator.share({ title: doc.title, text: text, url: url }).catch(function () {});
       else window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener");
     }); });
